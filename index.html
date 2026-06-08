@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html>
+    <head>
+		<title>Sonus</title>
+		<meta charset="UTF-8">
+	    <link rel="stylesheet" href="./style.css">
+        <style id="dynamicstyle"></style>
+		<script type="module">
+			import App from "./app.js";
+			const app = new App();
+			window.app = app;
+		</script>
+    </head>
+    <body>
+        <div id="menubar" class="menubar">
+            <div class="content">
+                <button id="menusearchbutton" class="searchbutton"><div class="icon"></div></button>
+                <input id="menusearchbar" type="text" placeholder="Search songs, collections, authors..." spellcheck="false" autocapitalize="off" autocomplete="off">
+                <div id="menusearchresults">
+                </div>
+                <button id="menusearchclear" class="searchbutton"><div class="icon"></div></button>
+                <div id="wifistatus" class="icon"></div>
+            </div>
+        </div>
+        <div id="main">
+            <div id="side">
+                <div class="inner">
+                    <button id="collapsetoggle"></button>
+                    <div class="title">NAVIGATION</div>
+                    <button id="sidehome" class="pagenav">
+                        <div class="icon" style="--w:25px;--img:url('./assets/imgs/home.svg');"></div>
+                        <span>Home</span>
+                    </button>
+                    <button id="sidelibrary" class="pagenav">
+                        <div class="icon" style="--w:25px;--img:url('./assets/imgs/library.svg');"></div>
+                        <span>Library</span>
+                    </button>
+                    <div class="title">COLLECTIONS</div>
+                    <button id="sidecreate" class="pagenav">
+                        <div class="icon invert" style="--w:25px;--img:url('./assets/imgs/add.svg');"></div>
+                        <span>Create</span>
+                    </button>
+                    <button id="sideall" class="pagenav">
+                        <div class="icon invert" style="font-size:24px;font-weight:bold;">♪</div>
+                        <span>All Songs</span>
+                    </button>
+                    <button id="sidefavorites" class="pagenav">
+                        <div class="icon invert" style="--w:20px;--img:url('./assets/imgs/heart.svg');"></div>
+                        <span>Favorites</span>
+                    </button>
+                    <div class="divider"></div>
+                    <div id="sidecollections">
+                        <!--button class="item">All</button>
+                        <button class="item">Sad</button>
+                        <button class="item">Happy</button>
+                        <button class="item">Epic</button>
+                        <button class="item">No Lyrics</button-->
+                    </div>
+                    <div class="divider"></div>
+                    <button id="sidesettings" class="pagenav">
+                        <div class="icon" style="--w:20px;--img:url('./assets/imgs/gear.svg');"></div>
+                        <span>Settings</span>
+                    </button>
+                </div>
+            </div>
+            <div id="pages">
+                <div id="homepage" class="page">
+                    <div class="title">
+                        <div class="special">♪</div>
+                        <span>S</span>
+                        <span>O</span>
+                        <span>N</span>
+                        <span>U</span>
+                        <span>S</span>
+                    </div>
+                    <div class="subtitle">Listen to music from your favorite site, offline</div>
+                    <div class="nav">
+                        <button id="homeexplorebutton">EXPLORE SONGS</button>
+                        <button id="homecreatebutton">CREATE COLLECTION</button>
+                    </div>
+                </div>
+                <div id="librarypage" class="page defaultpage">
+                    <div class="content">
+                        <div class="inner">
+                            <div class="title"><div class="icon" style="--img:url('./assets/imgs/library.svg');"></div>Library</div>
+                            <div class="section">
+                                <div class="content">
+                                    <button id="importsong">Import Song</button>
+                                </div>
+                            </div>
+                            <div id="recommendedsection" class="section">
+                                <div class="subtitle">Recommended For You</div>
+                                <div class="content"></div>
+                            </div>
+                            <div id="tagssection" class="section">
+                                <div class="subtitle">Your Tags</div>
+                                <div class="content"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <button id="librarybacktotop">Back to top<div class="icon"></div></button>
+                </div>
+                <div id="collectionpage" class="page">
+                    <div class="top">
+                        <div class="name">My Playlist</div>
+                        <div class="desc">A personal playlist</div>
+                        <div class="info">
+                            <span class="nsongs">0 songs</span>
+                            <span class="divider">•</span>
+                            <span class="duration">0 hours, 0 minutes, 0 seconds</span>
+                            <span class="created">Created</span>
+                        </div>
+                        <div class="nav">
+                            <div class="buttons">
+                                <div class="left">
+                                    <button id="collectionplaybutton">PLAY</button>
+                                    <button id="collectionoptionsbutton">• • •</button>
+                                </div>
+                                <div class="right">
+                                    <div
+                                        id="collectionsortbutton"
+                                        class="dropdown"
+                                        options="[
+                                            {k:'ALPHABETICAL',display:'Alphabetical'},
+                                            {k:'ALPHABETICALAUTHOR',display:'Alphabetical Author'},
+                                            {k:'RECENT',display:'Recently Added'},
+                                        ]"
+                                        placeholder="Sort by..."
+                                        canempty="true"
+                                    ></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bottom">
+                        <div class="header">
+                            <div class="col">#</div>
+                            <div class="col">NAME</div>
+                            <div class="col">AUTHORS</div>
+                            <div class="col">TAGS</div>
+                            <div class="col">URL</div>
+                            <div class="col">LEN</div>
+                        </div>
+                        <div id="collectionsongs" class="content">
+                        </div>
+                    </div>
+                </div>
+                <div id="settingspage" class="page defaultpage">
+                    <div class="content">
+                        <div class="inner">
+                            <div class="title"><div class="icon" style="--img:url('./assets/imgs/gear.svg');"></div>Settings</div>
+                            <div class="divider"></div>
+                            <div class="header">Looks</div>
+                            <div id="apphuesetting" class="item">
+                                <div class="text">App Hue</div>
+                                <div class="options">
+                                    <button class=restore>Default</button>
+                                    <input type="range" min="0" max="360" step="0.5">
+                                </div>
+                            </div>
+                            <div id="apptintsetting" class="item">
+                                <div class="text">App Tint</div>
+                                <div class="options">
+                                    <button class=restore>Default</button>
+                                    <input type="range" min="0" max="1" step="0.01">
+                                </div>
+                            </div>
+                            <div id="appthemesetting" class="item">
+                                <div class="text">App Theme</div>
+                                <div class="options">
+                                    <button class=restore>Default</button>
+                                    <button class="colorpickerbutton"></button>
+                                </div>
+                            </div>
+                            <div class="divider"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="bottom">
+            <div class="info">
+                <div id="songname">Song Name</div>
+                <div id="songauthors">Song Authors</div>
+            </div>
+            <div class="display">
+                <div class="nav">
+                    <button id="shuffletogglebutton"><div class="icon" style="--img:url('./assets/imgs/shuffle.svg');"></div></button>
+                    <button id="prevbutton"><div class="icon" style="--img:url('./assets/imgs/prev.svg');"></div></button>
+                    <button id="playbutton" class="special"><div class="icon"></div></button>
+                    <button id="nextbutton"><div class="icon" style="--img:url('./assets/imgs/next.svg');"></div></button>
+                    <button id="looptogglebutton"><div class="inner"><div class="icon" style="--img:url('./assets/imgs/loop.svg');"></div><span>1</span></div></button>
+                </div>
+                <div class="progress">
+                    <div id="progress">
+                        <div id="progressbar"></div>
+                    </div>
+                    <div id="timestampnow">0:00</div>
+                    <div id="timestamptot">0:00</div>
+                </div>
+            </div>
+            <div class="side nav">
+                <div id="volumebox">
+                    <button id="volumebutton"><div class="icon"></div></button>
+                    <div id="volume"><div id="volumebar"></div></div>
+                </div>
+                <button id="stopbutton"><div class="icon"></div></button>
+            </div>
+        </div>
+        <div id="popupbox" class="pseudowindow">
+            <div id="createcollectionpopup" class="popup collectionpopup">
+                <button class="close"><div class="icon"></div></button>
+                <div class="title">Create Collection</div>
+                <div class="header">Name</div>
+                <input class="collectionname" type="text" placeholder="A powerful name..." spellcheck="false" autocapitalize="off" autocomplete="off">
+                <div class="header">Description</div>
+                <textarea class="collectiondesc" placeholder="A catchy description..." spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+                <div class="nav">
+                    <button class="confirm">CREATE</button>
+                    <button class="cancel">CANCEL</button>
+                </div>
+            </div>
+            <div id="editcollectionpopup" class="popup collectionpopup">
+                <button class="close"><div class="icon"></div></button>
+                <div class="title">Edit Collection</div>
+                <div class="header">Name</div>
+                <input class="collectionname" type="text" placeholder="A powerful name..." spellcheck="false" autocapitalize="off" autocomplete="off">
+                <div class="header">Description</div>
+                <textarea class="collectiondesc" placeholder="A catchy description..." spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+                <div class="nav">
+                    <button class="confirm">SAVE</button>
+                    <button class="cancel">CANCEL</button>
+                </div>
+            </div>
+        </div>
+        <div id="notificationsbox">
+            <!--div class="item">Nofitication</div-->
+        </div>
+        <div id="loading" class="pseudowindow">
+            <div class="menubar"></div>
+            <div class="inner">
+                <span class="loading">
+                    <span style="--i:0;">•</span>
+                    <span style="--i:1;">•</span>
+                    <span style="--i:2;">•</span>
+                </span>
+                <div class="info"></div>
+            </div>
+        </div>
+    </body>
+</html>
